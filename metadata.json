@@ -1,0 +1,6 @@
+{
+  "name": "YOUTH RESET",
+  "description": "University admission and visa process guidance for students and families in Lahore, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
