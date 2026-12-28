@@ -1,7 +1,12 @@
-import { ArrowRight, CheckCircle2, ClipboardList, Compass } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, ClipboardList, Compass, Minus } from 'lucide-react';
 import { DecisionDisclaimer } from '../components/NoticeBlocks';
 import { PageHeader } from '../components/PageHeader';
-import { JOURNEY_STEPS, SERVICES } from '../data/content';
+import { PreparationChecklist } from '../components/PreparationChecklist';
+import {
+  DocumentsOverviewSection,
+  PlanningTimelineSection,
+} from '../components/StudyGuidesSections';
+import { JOURNEY_STEPS, SCOPE_COMPARISON, SERVICES } from '../data/content';
 import { SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
 
@@ -13,9 +18,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <div>
       <PageHeader
-        eyebrow="Services"
-        title="Focused support for admissions and the visa process."
-        description="YOUTH RESET concentrates on two clear areas of guidance. We do not add unconfirmed services such as legal representation, guaranteed placements, or document translation."
+        eyebrow="Services · Germany Study Only"
+        title="Focused support for German university admissions and student visas."
+        description="YOUTH RESET handles Germany study pathways exclusively—bachelor’s, master’s, and Studienkolleg orientation plus student visa process guidance. We do not handle work, tourist, family reunion, or permanent residency visas."
       >
         <p className="text-sm font-medium text-ink-muted">
           Fees &amp; scope: <span className="text-ink">{SITE_CONFIG.pricingNote}</span>
@@ -28,7 +33,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             <article
               key={service.id}
               id={service.id}
-              className="rounded-2xl border border-outline-variant bg-surface p-7 shadow-[var(--shadow-card)] sm:p-10"
+              className="rounded-2xl border border-outline-variant bg-surface p-7 shadow-card sm:p-10"
             >
               <div className="flex flex-col gap-4 border-b border-outline-subtle pb-6 md:flex-row md:items-start md:justify-between">
                 <div className="max-w-2xl">
@@ -103,7 +108,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('book', service.enquiryValue)}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container"
+                  className="no-print inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container"
                 >
                   <span>{service.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -112,19 +117,61 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </article>
           ))}
 
+          {/* Clear Scope Comparison */}
+          <div className="grid gap-6 rounded-2xl border border-outline-variant bg-surface p-6 shadow-card sm:p-8 md:grid-cols-2">
+            <div>
+              <h2 className="font-display text-lg font-bold text-ink">
+                Included in our guidance
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+                {SCOPE_COMPARISON.included.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="border-t border-outline-subtle pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+              <h2 className="font-display text-lg font-bold text-ink">
+                Outside our scope
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+                {SCOPE_COMPARISON.notIncluded.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <Minus
+                      className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Printable Self-Guided Preparation Worksheet */}
+          <PreparationChecklist />
+
           <DecisionDisclaimer />
         </div>
       </section>
 
+      <PlanningTimelineSection />
+      <DocumentsOverviewSection />
+
       {/* Process recap */}
-      <section className="border-t border-outline-subtle bg-surface-low/60 py-16 sm:py-20">
+      <section className="no-print border-t border-outline-subtle bg-surface-low/60 py-16 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
             How every enquiry moves forward
           </h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {JOURNEY_STEPS.map((step) => (
-              <li key={step.number} className="rounded-xl border border-outline-variant bg-surface p-5">
+              <li
+                key={step.number}
+                className="rounded-xl border border-outline-variant bg-surface p-5 shadow-card"
+              >
                 <span className="font-mono text-xs font-semibold text-primary">{step.number}</span>
                 <h3 className="mt-2 font-display text-base font-bold text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>

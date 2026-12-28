@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AskAssistantWidget } from './components/AskAssistantWidget';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ROUTES } from './data/content';
@@ -49,6 +50,14 @@ export default function App() {
     if (descTag) {
       descTag.setAttribute('content', meta.description);
     }
+    const ogTitleTag = document.querySelector('meta[property="og:title"]');
+    if (ogTitleTag) {
+      ogTitleTag.setAttribute('content', meta.title);
+    }
+    const ogDescTag = document.querySelector('meta[property="og:description"]');
+    if (ogDescTag) {
+      ogDescTag.setAttribute('content', meta.description);
+    }
   }, [currentRoute]);
 
   return (
@@ -82,6 +91,8 @@ export default function App() {
       </main>
 
       <Footer onNavigate={(route) => navigate(route)} />
+
+      <AskAssistantWidget onNavigate={(route) => navigate(route)} />
     </div>
   );
 }

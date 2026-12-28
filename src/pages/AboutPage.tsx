@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, MapPin, UserSquare2 } from 'lucide-react';
 import { DecisionDisclaimer, PlaceholderNotice } from '../components/NoticeBlocks';
 import { PageHeader } from '../components/PageHeader';
+import { ResilientImage } from '../components/ResilientImage';
 import { PRINCIPLES, TEAM_PLACEHOLDERS } from '../data/content';
 import { SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
@@ -29,8 +30,27 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </PageHeader>
 
+      {/* Editorial consultation office banner */}
+      <section className="mx-auto max-w-[1200px] px-5 pt-12 sm:px-8 sm:pt-16">
+        <figure className="overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-elevated">
+          <ResilientImage
+            src={SITE_CONFIG.assets.consultationOfficeImageUrl}
+            alt={SITE_CONFIG.assets.consultationOfficeImageAlt}
+            fallbackVariant="advisory"
+            fallbackCaption="Calm, focused consultation environment"
+            className="h-60 w-full object-cover sm:h-80 lg:h-96"
+          />
+          <figcaption className="flex flex-col gap-1 border-t border-outline-subtle bg-surface px-5 py-3.5 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <span className="font-medium text-ink">
+              A calm, organized setting designed for focused Germany study planning.
+            </span>
+            <span>Illustrative consultation space preview.</span>
+          </figcaption>
+        </figure>
+      </section>
+
       {/* Purpose & principles */}
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -95,7 +115,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <PlaceholderNotice
             className="mt-6"
             title="Editable placeholder section"
-            description="No invented team names, qualifications, institutional affiliations, or partner logos are displayed here. Update src/data/content.ts once verified bios and approved portraits are ready."
+            description="No invented team names, qualifications, institutional affiliations, or partner logos are displayed here. Replace these slots with verified team bios and approved portraits before launch."
           />
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">

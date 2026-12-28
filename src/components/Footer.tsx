@@ -1,5 +1,5 @@
-import { Clock, MapPin } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteConfig';
+import { ArrowUp, Clock, MapPin } from 'lucide-react';
+import { buildEmailHref, buildWhatsAppHref, SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
 
 interface FooterProps {
@@ -33,7 +33,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="border-t border-outline-subtle bg-surface-low text-ink">
-      <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 lg:py-16">
+      <div className="mx-auto max-w-[1200px] px-5 pb-28 pt-14 sm:px-8 sm:pb-24 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand summary */}
           <div className="lg:col-span-4">
@@ -100,36 +100,79 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="lg:col-span-4">
             <h2 className="font-display text-sm font-semibold text-ink">Contact details</h2>
             <p className="mt-2 text-xs text-ink-muted">
-              Editable pre-launch placeholders — replace with verified channels before publishing.
+              {SITE_CONFIG.contact.isPlaceholderEmail
+                ? 'Demo placeholder email shown below until verified email, phone, and WhatsApp details are supplied before launch.'
+                : 'Email us directly with your Germany study questions. Phone and WhatsApp slots activate once verified numbers are provided.'}
             </p>
             <dl className="mt-4 space-y-2 text-sm">
               <div>
+                <dt className="sr-only">Email</dt>
+                <dd>
+                  {SITE_CONFIG.contact.emailHref ? (
+                    <a
+                      href={SITE_CONFIG.contact.emailHref || buildEmailHref('Germany Study Question - YOUTH RESET')}
+                      className="break-all font-medium text-primary underline-offset-4 transition-colors hover:text-primary-container hover:underline"
+                    >
+                      {SITE_CONFIG.contact.email}
+                    </a>
+                  ) : (
+                    <span className="placeholder-token break-all text-ink-muted">
+                      {SITE_CONFIG.contact.email}
+                    </span>
+                  )}
+                </dd>
+              </div>
+              <div>
                 <dt className="sr-only">Phone</dt>
                 <dd className="placeholder-token break-all text-ink-muted">
-                  {SITE_CONFIG.contact.phone}
+                  {SITE_CONFIG.contact.phoneHref ? (
+                    <a
+                      href={SITE_CONFIG.contact.phoneHref}
+                      className="font-sans font-medium text-primary hover:underline"
+                    >
+                      {SITE_CONFIG.contact.phone}
+                    </a>
+                  ) : (
+                    SITE_CONFIG.contact.phone
+                  )}
                 </dd>
               </div>
               <div>
                 <dt className="sr-only">WhatsApp</dt>
                 <dd className="placeholder-token break-all text-ink-muted">
-                  {SITE_CONFIG.contact.whatsapp}
-                </dd>
-              </div>
-              <div>
-                <dt className="sr-only">Email</dt>
-                <dd className="placeholder-token break-all text-ink-muted">
-                  {SITE_CONFIG.contact.email}
+                  {buildWhatsAppHref('Assalam-o-Alaikum, I have a question about studying in Germany.') ? (
+                    <a
+                      href={buildWhatsAppHref('Assalam-o-Alaikum, I have a question about studying in Germany.')!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-sans font-medium text-primary hover:underline"
+                    >
+                      {SITE_CONFIG.contact.whatsapp}
+                    </a>
+                  ) : (
+                    SITE_CONFIG.contact.whatsapp
+                  )}
                 </dd>
               </div>
             </dl>
           </div>
         </div>
 
-        {/* Legal disclaimer */}
+        {/* Legal disclaimer & bottom row */}
         <div className="mt-12 border-t border-outline-subtle pt-6">
-          <p className="max-w-4xl text-xs leading-relaxed text-ink-muted">
-            {SITE_CONFIG.disclaimer.short}
-          </p>
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <p className="max-w-4xl text-xs leading-relaxed text-ink-muted">
+              {SITE_CONFIG.disclaimer.short}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex shrink-0 items-center gap-1.5 self-start text-xs font-semibold text-primary transition-colors hover:text-primary-container"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-ink-muted">

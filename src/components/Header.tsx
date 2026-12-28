@@ -11,20 +11,34 @@ interface HeaderProps {
 
 export function Header({ currentRoute, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [currentRoute]);
 
   useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileOpen]);
 
   const handleLinkClick = (route: PageRoute) => {
@@ -33,7 +47,13 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-outline-subtle bg-canvas/95 backdrop-blur-sm">
+    <header
+      className={`sticky top-0 z-40 border-b bg-canvas/95 backdrop-blur-sm transition-shadow duration-150 ${
+        scrolled
+          ? 'border-outline-variant shadow-[0_6px_20px_-14px_rgba(0,67,82,0.18)]'
+          : 'border-outline-subtle'
+      }`}
+    >
       <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
         {/* Zone 1: Clean single-element brand wordmark */}
         <a

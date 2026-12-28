@@ -40,6 +40,34 @@ export interface JourneyStep {
   outcomeNote: string;
 }
 
+export interface StudyStage {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  focusQuestions: string[];
+  enquiryValue: string;
+}
+
+export interface ScopeComparison {
+  included: string[];
+  notIncluded: string[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  hint: string;
+}
+
+export interface PreparationChecklistGroup {
+  id: 'admissions' | 'visa';
+  label: string;
+  title: string;
+  description: string;
+  items: ChecklistItem[];
+}
+
 export interface ArticleItem {
   id: string;
   category: 'Admissions' | 'Visa Preparation' | 'Student Planning' | 'Family Guide';
@@ -79,4 +107,54 @@ export interface LegalSection {
   title: string;
   paragraphs: string[];
   reviewNote?: string;
+}
+
+export interface DestinationOption {
+  id: string;
+  name: string;
+  regionLabel: string;
+  overview: string;
+  officialDomainTip: string;
+}
+
+export interface StudyField {
+  id: string;
+  title: string;
+  examples: string;
+}
+
+export interface TimelinePhase {
+  phase: string;
+  windowLabel: string;
+  title: string;
+  summary: string;
+  tasks: string[];
+}
+
+export interface DocumentCategory {
+  id: string;
+  stage: 'Admissions' | 'Visa Planning' | 'Both Stages';
+  title: string;
+  summary: string;
+  examples: string[];
+}
+
+export interface ParentPillar {
+  title: string;
+  description: string;
+}
+
+export interface ReadinessQuestion {
+  id: string;
+  prompt: string;
+  helpText: string;
+  category: 'admissions' | 'visa';
+}
+
+export interface OfficialPortal {
+  id: string;
+  name: string;
+  domain: string;
+  url: string;
+  purpose: string;
 }

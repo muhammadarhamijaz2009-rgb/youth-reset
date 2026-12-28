@@ -1,7 +1,7 @@
-import { ArrowRight, CheckSquare, MessageSquareQuote, StarOff } from 'lucide-react';
+import { ArrowRight, CheckSquare, MessageSquareQuote, Star, StarOff } from 'lucide-react';
 import { DecisionDisclaimer, PlaceholderNotice } from '../components/NoticeBlocks';
 import { PageHeader } from '../components/PageHeader';
-import { STORY_PLACEHOLDERS } from '../data/content';
+import { DEMO_REVIEW_PREVIEWS, STORY_PLACEHOLDERS } from '../data/content';
 import { SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
 
@@ -21,7 +21,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           {/* Rating readiness block */}
-          <div className="rounded-2xl border border-outline-variant bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <div className="rounded-2xl border border-outline-variant bg-surface p-6 shadow-card sm:p-8">
             <div className="grid gap-6 md:grid-cols-12 md:items-center">
               <div className="md:col-span-8">
                 <div className="flex items-center gap-2.5 text-secondary">
@@ -45,8 +45,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                   [ADD VERIFIED RATING SOURCE &amp; COUNT]
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                  Update <span className="font-mono">reviews</span> in{' '}
-                  <span className="font-mono">src/data/siteConfig.ts</span> when available.
+                  Ready to activate as soon as a verified review source and count are provided.
                 </p>
               </div>
             </div>
@@ -54,11 +53,51 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
 
           <PlaceholderNotice
             className="mt-8"
-            title="Editable testimonial slots — no fabricated stories"
-            description="No student names, quotes, acceptance letters, or visa outcomes have been invented. Publish entries here only after receiving direct written permission from each contributor."
+            title="Illustrative demo layout below — replace before live launch"
+            description="These sample 5-star review cards show how genuine feedback will look once published. They are NOT real student quotes or verified ratings—replace them only with approved quotes and written contributor permission."
           />
 
-          {/* Three reserved placeholder cards */}
+          {/* Three polished illustrative demo 5-star review cards */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {DEMO_REVIEW_PREVIEWS.map((review) => (
+              <article
+                key={review.id}
+                className="flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-6 shadow-card"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div
+                      className="inline-flex items-center gap-0.5"
+                      aria-label="5-star demo layout preview"
+                    >
+                      {Array.from({ length: review.stars }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className="h-4 w-4 fill-accent text-accent"
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                    <span className="rounded bg-secondary-soft px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-secondary">
+                      Demo sample
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-ink">{review.quote}</p>
+                </div>
+                <div className="mt-6 border-t border-outline-subtle pt-4">
+                  <p className="font-display text-sm font-bold text-ink">{review.authorLabel}</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">{review.context}</p>
+                  <p className="mt-2 text-[11px] font-medium text-secondary">{review.note}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h2 className="mt-14 font-display text-xl font-bold text-ink">
+            What to supply for each real testimonial
+          </h2>
+
+          {/* Three reserved placeholder checklists */}
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {STORY_PLACEHOLDERS.map((slot) => (
               <article
