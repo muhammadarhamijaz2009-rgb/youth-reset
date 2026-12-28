@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { ArrowUp, Clock, MapPin } from 'lucide-react';
 import { buildEmailHref, buildWhatsAppHref, SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
@@ -26,7 +27,7 @@ const LEGAL_LINKS: Array<{ id: PageRoute; label: string }> = [
 ];
 
 export function Footer({ onNavigate }: FooterProps) {
-  const handleLink = (route: PageRoute) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLink = (route: PageRoute) => (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     onNavigate(route);
   };
