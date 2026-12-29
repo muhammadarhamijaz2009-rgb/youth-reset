@@ -1,6 +1,6 @@
 import heroAdvisingImg from '../assets/images/navy_hero_advising_1798530194035.jpg';
 import campusPlanningImg from '../assets/images/campus_planning_table_1798479552555.jpg';
-import familyPlanningImg from '../assets/images/family_study_plan_clean_1798531525216.jpg';
+import familyPlanningImg from '../assets/images/editorial_study_lounge_1798532048132.jpg';
 import germanyCampusImg from '../assets/images/germany_study_banner_1798530193982.jpg';
 import consultationOfficeImg from '../assets/images/consultation_office_interior_1798481176284.jpg';
 import advisorDeskImg from '../assets/images/advisor_desk_setup_1798481177144.jpg';
@@ -108,7 +108,7 @@ export const SITE_CONFIG = {
       'A neat cream notebook, brass pen, open university brochure, and cup of tea on a sunlit wooden study desk',
     familyImageUrl: familyPlanningImg,
     familyImageAlt:
-      'A candid everyday moment of a Pakistani student and her parents reviewing a printed application checklist together around a wooden dining table at home in natural daylight',
+      'A calm sunlit family consultation room featuring a walnut meeting table, four deep navy upholstered chairs, a brass lamp, olive plant, and floor-to-ceiling windows looking out to a green courtyard',
     germanyCampusImageUrl: germanyCampusImg,
     germanyCampusImageAlt:
       'A sunlit German university courtyard featuring historic limestone architecture beside a modern glass library with students walking along the paved path',

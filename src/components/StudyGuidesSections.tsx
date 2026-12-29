@@ -263,7 +263,8 @@ export function ForFamiliesSection({ onNavigate }: SectionNavProps) {
               className="h-[280px] w-full object-cover object-center sm:h-[360px]"
             />
             <figcaption className="border-t border-outline-subtle bg-surface px-5 py-3.5 text-xs text-ink-muted">
-              Calm family conversations help students compare German degree pathways clearly.
+              A calm space for students and parents to review German degree pathways together
+              (illustrative setting preview).
             </figcaption>
           </figure>
         </div>
