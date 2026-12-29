@@ -48,13 +48,13 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-canvas/95 backdrop-blur-sm transition-shadow duration-150 ${
+      className={`sticky top-0 z-40 border-b bg-surface/95 backdrop-blur-sm transition-shadow duration-150 ${
         scrolled
-          ? 'border-outline-variant shadow-[0_6px_20px_-14px_rgba(0,67,82,0.18)]'
+          ? 'border-outline-variant shadow-[0_8px_24px_-16px_rgba(11,31,58,0.22)]'
           : 'border-outline-subtle'
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-8 px-5 sm:px-8">
         {/* Zone 1: Clean single-element brand wordmark */}
         <a
           href="#/"
@@ -83,8 +83,8 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-accent'
-                    : 'text-ink-muted hover:text-ink'
+                    ? 'text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-secondary-container'
+                    : 'text-ink-muted hover:text-primary'
                 }`}
               >
                 {item.label}
@@ -104,7 +104,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container sm:inline-flex"
           >
             <span>Book a consultation</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-secondary-container" aria-hidden="true" />
           </a>
 
           <button
@@ -150,15 +150,15 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                     handleLinkClick(item.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors ${
                     isActive
-                      ? 'bg-primary-soft text-primary'
-                      : 'text-ink hover:bg-surface-low'
+                      ? 'bg-primary-soft font-semibold text-primary'
+                      : 'font-medium text-ink hover:bg-surface-low'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   )}
                 </a>
               );
@@ -171,10 +171,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleLinkClick('book');
                 }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container"
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container"
               >
                 <span>Book a consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-secondary-container" aria-hidden="true" />
               </a>
             </div>
           </nav>

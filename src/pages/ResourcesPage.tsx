@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
+import { ArrowRight, ExternalLink, MessageCircle } from 'lucide-react';
 import { ArticleModal } from '../components/ArticleModal';
 import { PlaceholderNotice } from '../components/NoticeBlocks';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 import { ARTICLE_CATEGORIES, ARTICLES, OFFICIAL_GERMAN_PORTALS } from '../data/content';
+import { buildWhatsAppHref, SITE_CONFIG } from '../data/siteConfig';
 import type { ArticleItem, PageRoute } from '../types';
 
 interface ResourcesPageProps {
@@ -175,47 +176,58 @@ export function ResourcesPage({ onNavigate }: ResourcesPageProps) {
             </div>
           </section>
 
-          {/* Non-functional newsletter visual concept, clearly labeled */}
+          {/* Direct study updates & community links */}
           <section
-            aria-label="Newsletter concept preview"
-            className="mt-10 rounded-2xl border border-dashed border-outline bg-surface-low/80 p-6 sm:p-8"
+            aria-label="Follow YOUTH RESET for study updates"
+            className="mt-10 rounded-2xl border border-outline-variant bg-surface p-6 shadow-card sm:p-8"
           >
             <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
-                <div className="flex items-center gap-2 text-secondary">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em]">
-                    Optional future feature · Visual preview only
-                  </p>
-                </div>
-                <h2 className="mt-2 font-display text-xl font-bold text-ink">
-                  Resource updates by email
+                <p className="text-xs font-semibold tracking-[0.08em] text-secondary">
+                  Stay connected
+                </p>
+                <h2 className="mt-1.5 font-display text-xl font-bold text-ink">
+                  Follow {SITE_CONFIG.businessName} for Germany study guidance
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  No live newsletter subscription service is connected on this website yet. This
-                  preview layout is ready if YOUTH RESET decides to launch email updates later.
+                  Message us on WhatsApp or follow our official social channels for practical
+                  walkthroughs on German university portals, checklists, and study visa steps.
                 </p>
               </div>
-              <div className="lg:col-span-5">
-                <div className="flex flex-col gap-2.5 sm:flex-row">
-                  <label htmlFor="newsletter-preview" className="sr-only">
-                    Email address (preview only, disabled)
-                  </label>
-                  <input
-                    id="newsletter-preview"
-                    type="email"
-                    disabled
-                    placeholder="Not connected in preview"
-                    className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-sm text-ink-muted placeholder:text-ink-muted/70 disabled:cursor-not-allowed disabled:opacity-75"
-                  />
-                  <button
-                    type="button"
-                    disabled
-                    className="shrink-0 rounded-lg border border-outline-variant bg-surface-mid px-4 py-2.5 text-sm font-semibold text-ink-muted disabled:cursor-not-allowed"
+              <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+                {buildWhatsAppHref('Assalam-o-Alaikum, I would like Germany study guidance updates.') && (
+                  <a
+                    href={buildWhatsAppHref('Assalam-o-Alaikum, I would like Germany study guidance updates.')!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-success px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:opacity-95"
                   >
-                    Preview only
-                  </button>
-                </div>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                )}
+                {SITE_CONFIG.social.youtubeHref && (
+                  <a
+                    href={SITE_CONFIG.social.youtubeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-outline-variant bg-canvas px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <span>YouTube</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                {SITE_CONFIG.social.instagramHref && (
+                  <a
+                    href={SITE_CONFIG.social.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-outline-variant bg-canvas px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <span>Instagram</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           </section>

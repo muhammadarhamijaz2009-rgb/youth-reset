@@ -1,35 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #004352;
-  --color-primary-container: #0f5c6e;
-  --color-primary-soft: #e6f0f2;
+  --color-primary: #0b1f3a;
+  --color-primary-container: #16335c;
+  --color-primary-soft: #e8eef6;
   --color-on-primary: #ffffff;
 
-  --color-secondary: #835400;
-  --color-secondary-container: #ffb957;
-  --color-secondary-soft: #fdf4e3;
-  --color-accent: #c88a2b;
+  --color-secondary: #8a5a06;
+  --color-secondary-container: #e5a93b;
+  --color-secondary-soft: #fcf4e2;
+  --color-accent: #c4881d;
 
-  --color-success: #1b6b4a;
-  --color-success-soft: #eaf4ef;
-  --color-warning: #a46b06;
-  --color-warning-soft: #fcf4e1;
-  --color-error: #ba1a1a;
-  --color-error-soft: #fbecec;
+  --color-success: #0f6b4e;
+  --color-success-soft: #e7f4ef;
+  --color-warning: #9a6206;
+  --color-warning-soft: #fcf3de;
+  --color-error: #b42318;
+  --color-error-soft: #fdecec;
 
-  --color-canvas: #fbf9f6;
+  --color-canvas: #f6f8fb;
   --color-surface: #ffffff;
-  --color-surface-low: #f5f3f0;
-  --color-surface-mid: #efeeeb;
-  --color-surface-high: #eae8e5;
-  --color-surface-highest: #e4e2df;
+  --color-surface-low: #eef2f7;
+  --color-surface-mid: #e6ebf2;
+  --color-surface-high: #dde4ee;
+  --color-surface-highest: #d3dce8;
 
-  --color-ink: #1b1c1a;
-  --color-ink-muted: #40484b;
-  --color-outline: #70787c;
-  --color-outline-variant: #bfc8cc;
-  --color-outline-subtle: #d9dfe2;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-outline: #64748b;
+  --color-outline-variant: #cbd5e1;
+  --color-outline-subtle: #e2e8f0;
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -39,10 +39,10 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-2xl: 1.25rem;
 
-  --shadow-card: 0 1px 2px rgba(27, 28, 26, 0.04), 0 8px 24px -16px rgba(0, 67, 82, 0.12);
-  --shadow-elevated: 0 14px 36px -14px rgba(0, 67, 82, 0.2), 0 2px 6px rgba(27, 28, 26, 0.05);
+  --shadow-card: 0 1px 2px rgba(11, 31, 58, 0.04), 0 8px 24px -16px rgba(11, 31, 58, 0.14);
+  --shadow-elevated: 0 18px 40px -18px rgba(11, 31, 58, 0.28), 0 2px 6px rgba(11, 31, 58, 0.05);
 }
 
 @layer base {
@@ -118,7 +118,14 @@
 }
 
 .yr-gradient-band {
-  background: linear-gradient(135deg, #004352 0%, #0f5c6e 70%, #166a7c 100%);
+  background: linear-gradient(135deg, #0b1f3a 0%, #132d52 62%, #1d406e 100%);
+}
+
+.yr-hero-navy {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(229, 169, 59, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(30, 69, 117, 0.45), transparent 52%),
+    linear-gradient(145deg, #08182e 0%, #0b1f3a 55%, #14325a 100%);
 }
 
 @media print {

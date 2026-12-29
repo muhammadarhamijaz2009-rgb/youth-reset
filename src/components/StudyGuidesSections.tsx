@@ -43,7 +43,7 @@ export function DestinationsOverviewSection({ onNavigate }: SectionNavProps) {
 
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+            <p className="text-xs font-semibold tracking-[0.08em] text-secondary">
               Study pathways in Germany · Study only
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -88,7 +88,7 @@ export function DestinationsOverviewSection({ onNavigate }: SectionNavProps) {
 
         {/* Common fields of study strip */}
         <div className="mt-12 rounded-2xl border border-outline-variant bg-surface p-6 shadow-card sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+          <p className="text-xs font-semibold tracking-[0.08em] text-secondary">
             Common German study areas
           </p>
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -115,7 +115,7 @@ export function PlanningTimelineSection() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 text-secondary">
             <Calendar className="h-4 w-4" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.12em]">
+            <p className="text-xs font-semibold tracking-[0.08em]">
               Germany intake planning calendar
             </p>
           </div>
@@ -167,7 +167,7 @@ export function DocumentsOverviewSection() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 text-secondary">
             <FileText className="h-4 w-4" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.12em]">
+            <p className="text-xs font-semibold tracking-[0.08em]">
               Germany study document guide
             </p>
           </div>
@@ -269,7 +269,7 @@ export function ForFamiliesSection({ onNavigate }: SectionNavProps) {
         </div>
 
         <div className="lg:col-span-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
+          <p className="text-xs font-semibold tracking-[0.08em] text-secondary">
             For parents &amp; families
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">

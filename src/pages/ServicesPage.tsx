@@ -22,8 +22,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         title="Focused support for German university admissions and student visas."
         description="YOUTH RESET handles Germany study pathways exclusively—bachelor’s, master’s, and Studienkolleg orientation plus student visa process guidance. We do not handle work, tourist, family reunion, or permanent residency visas."
       >
-        <p className="text-sm font-medium text-ink-muted">
-          Fees &amp; scope: <span className="text-ink">{SITE_CONFIG.pricingNote}</span>
+        <p className="text-sm font-medium text-white/80">
+          Fees &amp; scope: <span className="font-semibold text-secondary-container">{SITE_CONFIG.pricingNote}</span>
         </p>
       </PageHeader>
 

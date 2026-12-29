@@ -27,7 +27,7 @@ export function ResilientImage({
         aria-label={alt}
         className={`relative flex flex-col items-center justify-center overflow-hidden bg-surface-low text-center ${className}`}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,67,82,0.09),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(200,138,43,0.12),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(11,31,58,0.09),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(196,136,29,0.12),transparent_55%)]" />
         <div className="relative z-10 flex max-w-xs flex-col items-center px-6 py-8">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-outline-variant bg-surface text-primary shadow-sm">
             {fallbackVariant === 'planner' ? (

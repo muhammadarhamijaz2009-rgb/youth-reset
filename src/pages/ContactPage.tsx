@@ -570,15 +570,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   {SITE_CONFIG.location.city}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  No street address has been supplied yet, and no map pin is displayed to avoid
-                  showing an unverified location. (Photo above is an illustrative studio preview.)
+                  Online-first study advising based in Lahore, Pakistan. Street address and
+                  in-person office timings are confirmed directly after you book a consultation.
+                  (Photo above is an illustrative studio preview.)
                 </p>
-                <div className="mt-4 rounded-lg border border-dashed border-outline bg-surface-low p-3.5">
-                  <p className="text-xs font-medium text-ink-muted">Address slot (editable):</p>
-                  <p className="placeholder-token mt-1 text-xs font-semibold text-primary">
-                    {SITE_CONFIG.location.streetAddress}
-                  </p>
-                </div>
               </div>
             </section>
 
@@ -606,9 +601,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             >
               <h2 className="font-display text-lg font-bold text-ink">Direct contact channels</h2>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                {SITE_CONFIG.contact.isPlaceholderEmail
-                  ? 'A demo placeholder email is shown below until verified details are added. Phone, WhatsApp, and social links activate automatically once provided.'
-                  : 'Email us directly with your Germany study questions. Phone and WhatsApp slots become active call/chat links once verified numbers are provided.'}
+                Reach out directly by email, phone, or WhatsApp with your Germany study questions.
               </p>
               <dl className="mt-5 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
@@ -667,11 +660,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <dt className="text-xs font-medium text-ink-muted">Phone</dt>
-                    <dd className="placeholder-token break-all font-semibold text-ink">
+                    <dd className="break-all font-semibold text-ink">
                       {SITE_CONFIG.contact.phoneHref ? (
                         <a
                           href={SITE_CONFIG.contact.phoneHref}
-                          className="font-sans text-primary hover:underline"
+                          className="text-primary hover:underline"
                         >
                           {SITE_CONFIG.contact.phone}
                         </a>
@@ -689,7 +682,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   />
                   <div className="min-w-0">
                     <dt className="text-xs font-medium text-ink-muted">WhatsApp</dt>
-                    <dd className="placeholder-token break-all font-semibold text-ink">
+                    <dd className="break-all font-semibold text-ink">
                       {buildWhatsAppHref('Assalam-o-Alaikum, I have a question about studying in Germany.') ? (
                         <a
                           href={
@@ -699,7 +692,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           }
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-sans text-primary hover:underline"
+                          className="text-primary hover:underline"
                         >
                           {SITE_CONFIG.contact.whatsapp}
                         </a>
@@ -714,22 +707,18 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <div className="mt-6 border-t border-outline-subtle pt-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-ink">
                   <Share2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                  <span>
-                    {SITE_CONFIG.social.instagramHref || SITE_CONFIG.social.facebookHref
-                      ? 'Social links'
-                      : 'Social links (inactive until verified)'}
-                  </span>
+                  <span>Social channels</span>
                 </div>
-                <dl className="mt-3 space-y-2 text-xs">
+                <dl className="mt-3 space-y-2.5 text-xs">
                   <div>
                     <dt className="text-ink-muted">Instagram</dt>
-                    <dd className="placeholder-token break-all font-medium text-ink">
+                    <dd className="break-all font-medium text-ink">
                       {SITE_CONFIG.social.instagramHref ? (
                         <a
                           href={SITE_CONFIG.social.instagramHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-sans text-primary hover:underline"
+                          className="font-semibold text-primary hover:underline"
                         >
                           {SITE_CONFIG.social.instagram}
                         </a>
@@ -740,18 +729,35 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
                   <div>
                     <dt className="text-ink-muted">Facebook</dt>
-                    <dd className="placeholder-token break-all font-medium text-ink">
+                    <dd className="break-all font-medium text-ink">
                       {SITE_CONFIG.social.facebookHref ? (
                         <a
                           href={SITE_CONFIG.social.facebookHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-sans text-primary hover:underline"
+                          className="font-semibold text-primary hover:underline"
                         >
                           {SITE_CONFIG.social.facebook}
                         </a>
                       ) : (
                         SITE_CONFIG.social.facebook
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-muted">YouTube</dt>
+                    <dd className="break-all font-medium text-ink">
+                      {SITE_CONFIG.social.youtubeHref ? (
+                        <a
+                          href={SITE_CONFIG.social.youtubeHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          {SITE_CONFIG.social.youtube}
+                        </a>
+                      ) : (
+                        SITE_CONFIG.social.youtube
                       )}
                     </dd>
                   </div>

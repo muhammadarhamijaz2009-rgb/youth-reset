@@ -1233,14 +1233,14 @@ export function BookConsultationPage({
                   onClick={() => onNavigate('privacy')}
                   className="font-semibold text-primary hover:underline"
                 >
-                  Privacy Policy (Draft)
+                  Privacy Policy
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('terms')}
                   className="font-semibold text-primary hover:underline"
                 >
-                  Terms (Draft)
+                  Terms &amp; Conditions
                 </button>
               </div>
             </div>

@@ -1,9 +1,17 @@
-import { ArrowRight, Clock, MapPin, UserSquare2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  UserSquare2,
+} from 'lucide-react';
 import { DecisionDisclaimer, PlaceholderNotice } from '../components/NoticeBlocks';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 import { PRINCIPLES, TEAM_PLACEHOLDERS } from '../data/content';
-import { SITE_CONFIG } from '../data/siteConfig';
+import { buildEmailHref, buildWhatsAppHref, SITE_CONFIG } from '../data/siteConfig';
 import type { PageRoute } from '../types';
 
 interface AboutPageProps {
@@ -18,13 +26,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         title="Making university admissions and visa preparation easier to understand."
         description={SITE_CONFIG.shortDescription}
       >
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
           <span className="inline-flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+            <MapPin className="h-4 w-4 text-secondary-container" aria-hidden="true" />
             <span>Based in {SITE_CONFIG.location.city}</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Clock className="h-4 w-4 text-secondary-container" aria-hidden="true" />
             <span>{SITE_CONFIG.availability.label}</span>
           </span>
         </div>
@@ -96,30 +104,88 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Team placeholder section */}
+      {/* Founder & Team section */}
       <section className="border-t border-outline-subtle bg-surface-low/60 py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
-              People behind YOUTH RESET
+            <p className="text-xs font-semibold tracking-[0.08em] text-secondary">
+              People behind {SITE_CONFIG.businessName}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">
-              Team profiles ready to add
+              Meet the founder
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-muted">
-              No advisor names, bios, or credentials have been published yet. Replace these slots
-              with verified team information before launch.
+              {SITE_CONFIG.slogan} — practical, plain-language guidance built around official
+              German admission and study visa pathways.
             </p>
           </div>
 
+          {/* Founder Spotlight Card */}
+          <article className="mt-8 grid items-stretch overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-elevated md:grid-cols-12">
+            <div className="bg-[#05080f] md:col-span-4">
+              <ResilientImage
+                src={SITE_CONFIG.assets.founderPortraitUrl}
+                alt={SITE_CONFIG.assets.founderPortraitAlt}
+                fallbackVariant="advisory"
+                fallbackCaption={SITE_CONFIG.founder.name}
+                className="h-72 w-full object-cover object-top md:h-full"
+              />
+            </div>
+            <div className="flex flex-col justify-between p-7 sm:p-9 md:col-span-8">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.06em] text-secondary">
+                  {SITE_CONFIG.founder.role}
+                </p>
+                <h3 className="mt-1.5 font-display text-2xl font-bold text-ink sm:text-3xl">
+                  {SITE_CONFIG.founder.name}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+                  {SITE_CONFIG.founder.bio}
+                </p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-outline-subtle pt-5">
+                {buildWhatsAppHref('Assalam-o-Alaikum, I would like Germany study guidance.') && (
+                  <a
+                    href={buildWhatsAppHref('Assalam-o-Alaikum, I would like Germany study guidance.')!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-success px-4 py-2.5 text-xs font-semibold text-on-primary transition-colors hover:opacity-95"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>WhatsApp {SITE_CONFIG.contact.whatsapp}</span>
+                  </a>
+                )}
+                <a
+                  href={buildEmailHref('Germany Study Question - YOUTH RESET')}
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-outline-variant bg-canvas px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Mail className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contact.email}</span>
+                </a>
+                {SITE_CONFIG.social.instagramHref && (
+                  <a
+                    href={SITE_CONFIG.social.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-2 text-xs font-semibold text-primary transition-colors hover:text-primary-container"
+                  >
+                    <span>Instagram ({SITE_CONFIG.social.instagram})</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+
           <PlaceholderNotice
-            className="mt-6"
-            title="Editable placeholder section"
-            description="No invented team names, qualifications, institutional affiliations, or partner logos are displayed here. Replace these slots with verified team bios and approved portraits before launch."
+            className="mt-10"
+            title="Additional team slots ready to update"
+            description="No unverified credentials, institutional affiliations, or extra advisor names are invented below. Update these optional slots whenever additional verified team members join."
           />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {TEAM_PLACEHOLDERS.map((member) => (
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {TEAM_PLACEHOLDERS.slice(1).map((member) => (
               <div
                 key={member.id}
                 className="rounded-2xl border border-dashed border-outline bg-surface p-6"
